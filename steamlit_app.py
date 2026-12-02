@@ -38,24 +38,7 @@ with right:
         <div style="color:white;font-size:13px;">
             IST
         </div>
-
-        <div id="india" style="
-            color:#00ff99;
-            font-size:22px;
-            font-weight:bold;
-        ">Loading...</div>
-
-        <div style="color:white;font-size:13px;">
-            UK - London
-        </div>
-
-        <div id="uk" style="
-            color:#00ff99;
-            font-size:22px;
-            font-weight:bold;
-        ">Loading...</div>
-
-    </div>
+</div>
 
     <style>
     @keyframes blink {
