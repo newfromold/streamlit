@@ -2,6 +2,12 @@ import streamlit as st
 import os
 import re
 import streamlit.components.v1 as components
+st.set_page_config(
+    page_title="Zexitas Careers",
+    layout="wide"
+)
+
+# GLOBAL LIVE CLOCK - TOP RIGHT
 left, right = st.columns([4, 1])
 with right:
     components.html("""
@@ -24,11 +30,9 @@ with right:
         ">
             🌍 GLOBAL LIVE CLOCK
         </div>
-
         <div style="color:white;font-size:13px;">
-            PST
+           PST
         </div>
-
         <div id="usa" style="
             color:#00ff99;
             font-size:22px;
@@ -38,12 +42,13 @@ with right:
         <div style="color:white;font-size:13px;">
             IST
         </div>
+
         <div id="india" style="
             color:#00ff99;
             font-size:22px;
             font-weight:bold;
         ">Loading...</div>
-</div>
+    </div>
 
     <style>
     @keyframes blink {
@@ -57,8 +62,7 @@ with right:
         const zones = {
             usa: "America/Los_Angeles",
             india: "Asia/Kolkata",
-            uk: "Europe/London"
-        };
+              };
 
         for (const [id, zone] of Object.entries(zones)) {
 
@@ -81,6 +85,11 @@ with right:
     setInterval(updateClock, 1000);
     </script>
     """, height=240, scrolling=False)
+
+# YOUR CAREERS PAGE
+st.title("Welcome to Zexitas Pvt Ltd Careers")
+st.subheader("Job Openings")
+
 st.set_page_config(
     page_title="Zexitas Careers",
     page_icon="💼"
