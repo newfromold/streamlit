@@ -164,10 +164,10 @@ def show_clock():
                 color:red;
                 font-size:16px;
                 font-weight:bold;
-            ">🌍 GLOBAL LIVE CLOCK</div>
+            ">Time </div>
 
             <div style="color:white;font-size:13px;">
-                California (PT)
+                PST
             </div>
 
             <div id="usa" style="
@@ -177,7 +177,7 @@ def show_clock():
             ">Loading...</div>
 
             <div style="color:white;font-size:13px;">
-                India (IST)
+                IST
             </div>
 
             <div id="india" style="
