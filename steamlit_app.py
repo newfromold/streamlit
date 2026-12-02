@@ -226,12 +226,7 @@ if page == "home":
 
     st.title("Welcome to ZEXITAS Pvt Ltd")
 
-    st.write("""
-    ###Welcome to ZEXITAS Private Limited.
-
-    We provide technology infrastructure and multi-cloud
-    environment services.
-    """)
+    st.write("""We provide technology infrastructure and multi-cloud environment services.""")
 
     st.subheader("Explore Our Careers")
 
