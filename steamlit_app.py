@@ -51,7 +51,59 @@ components.html("""
 """, height=85)
 # ---------------- FOOTER BAR ----------------
 
+st.markdown("""
+<style>
+.footer {
+    background: linear-gradient(90deg, #14213d, #243b55);
+    color: white;
+    padding: 22px 15px;
+    text-align: center;
+    border-radius: 10px;
+    margin-top: 45px;
+    width: 100%;
+}
 
+.footer-company {
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.footer-links {
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+.footer-links span {
+    margin: 0 12px;
+    color: #dce6f1;
+}
+
+.footer-copy {
+    font-size: 12px;
+    color: #bdc9d6;
+    margin-top: 12px;
+}
+</style>
+
+<div class="footer">
+    <div class="footer-company">ZEXITAS PVT LTD</div>
+
+    <div>Building Careers. Creating Opportunities.</div>
+
+    <div class="footer-links">
+        <span>Home</span>
+        <span>Careers</span>
+        <span>About Us</span>
+        <span>Contact</span>
+    </div>
+
+    <div class="footer-copy">
+        © 2026 Zexitas Pvt Ltd. All Rights Reserved.
+    </div>
+</div>
+""", unsafe_allow_html=True)
 # GLOBAL LIVE CLOCK - TOP RIGHT
 left, right = st.columns([4, 1])
 with right:
