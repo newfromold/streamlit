@@ -87,14 +87,57 @@ with right:
     """, height=240, scrolling=False)
 
 # YOUR CAREERS PAGE
-st.title("Welcome to Zexitas Pvt Ltd")
-st.subheader("Job Openings")
+components.html("""
+<div class="title-container">
+    <div class="animated-title">
+        Welcome to Zexitas Pvt Ltd    </div>
+</div>
+
+<style>
+.title-container {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 15px 0;
+}
+
+.animated-title {
+    display: inline-block;
+    font-size: 30px;
+    font-weight: bold;
+    animation:
+        moveTitle 10s linear infinite,
+        colorChange 3s linear infinite,
+        blinkTitle 1s infinite;
+}
+
+@keyframes moveTitle {
+    0% {
+        transform: translateX(100%);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+@keyframes colorChange {
+    0% { color: red; }
+    20% { color: orange; }
+    40% { color: yellow; }
+    60% { color: lime; }
+    80% { color: cyan; }
+    100% { color: magenta; }
+}
+
+@keyframes blinkTitle {
+    50% { opacity: 0.2; }
+}
+</style>
 
 st.set_page_config(
     page_title="Zexitas Careers",
     page_icon="💼"
 )
-st.title("Welcome to zexitas pvt careers on openings")
 #st.header("This is Zexitas pvt ltd and provide services infrastructure on multi cloud enviroment")
 SAVE_DIR = "uploaded_files"
 os.makedirs(SAVE_DIR, exist_ok=True)
