@@ -87,7 +87,7 @@ with right:
     """, height=240, scrolling=False)
 
 # YOUR CAREERS PAGE
-st.title("Welcome to Zexitas Pvt Ltd Careers")
+st.title("Welcome to Zexitas Pvt Ltd")
 st.subheader("Job Openings")
 
 st.set_page_config(
