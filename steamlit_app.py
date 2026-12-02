@@ -26,7 +26,7 @@ with right:
         </div>
 
         <div style="color:white;font-size:13px;">
-            USA - California
+            PST
         </div>
 
         <div id="usa" style="
@@ -36,7 +36,7 @@ with right:
         ">Loading...</div>
 
         <div style="color:white;font-size:13px;">
-            India
+            IST
         </div>
 
         <div id="india" style="
