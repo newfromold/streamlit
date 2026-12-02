@@ -2,102 +2,97 @@ import streamlit as st
 import os
 import re
 import streamlit.components.v1 as components
-# =================================
-# LIVE GLOBAL CLOCK
-# =================================
+left, right = st.columns([4, 1])
+with right:
+    components.html("""
+    <div style="
+        background:#111827;
+        border:2px solid red;
+        border-radius:10px;
+        padding:12px;
+        text-align:center;
+        font-family:Arial;
+        width:100%;
+        box-sizing:border-box;
+    ">
 
-components.html("""
-<style>
-.clock-box {
-    position: fixed;
-    top: 10px;
-    right: 15px;
-    background: #111827;
-    border: 2px solid red;
-    border-radius: 10px;
-    padding: 10px;
-    z-index: 999999;
-    font-family: Arial;
-    width: 210px;
-}
+        <div style="
+            color:red;
+            font-size:16px;
+            font-weight:bold;
+            animation:blink 1s infinite;
+        ">
+            🌍 GLOBAL LIVE CLOCK
+        </div>
 
-.clock-title {
-    color: red;
-    font-weight: bold;
-    text-align: center;
-    animation: blink 1s infinite;
-}
+        <div style="color:white;font-size:13px;">
+            USA - California
+        </div>
 
-.clock-row {
-    display: flex;
-    justify-content: space-between;
-    color: white;
-    font-size: 12px;
-    padding: 3px;
-}
+        <div id="usa" style="
+            color:#00ff99;
+            font-size:22px;
+            font-weight:bold;
+        ">Loading...</div>
 
-.clock-time {
-    color: #00ff99;
-    font-weight: bold;
-}
+        <div style="color:white;font-size:13px;">
+            India
+        </div>
 
-@keyframes blink {
-    50% { opacity: 0.3; }
-}
-</style>
+        <div id="india" style="
+            color:#00ff99;
+            font-size:22px;
+            font-weight:bold;
+        ">Loading...</div>
 
-<div class="clock-box">
-    <div class="clock-title">🌍 GLOBAL LIVE CLOCK</div>
-    <div class="clock-row">
-        <span>USA California</span>
-        <span class="clock-time" id="usa"></span>
+        <div style="color:white;font-size:13px;">
+            UK - London
+        </div>
+
+        <div id="uk" style="
+            color:#00ff99;
+            font-size:22px;
+            font-weight:bold;
+        ">Loading...</div>
+
     </div>
-    <div class="clock-row">
-        <span>USA New York</span>
-        <span class="clock-time" id="ny"></span>
-    </div>
-    <div class="clock-row">
-        <span>India</span>
-        <span class="clock-time" id="india"></span>
-    </div>
-    <div class="clock-row">
-        <span>UK London</span>
-        <span class="clock-time" id="uk"></span>
-    </div>
-    <div class="clock-row">
-        <span>UAE Dubai</span>
-        <span class="clock-time" id="uae"></span>
-    </div>
-</div>
 
-<script>
-function updateClock() {
-
-    const zones = {
-        usa: "America/Los_Angeles",
-        ny: "America/New_York",
-        india: "Asia/Kolkata",
-        uk: "Europe/London",
-        uae: "Asia/Dubai"
-    };
-
-    for (const [id, zone] of Object.entries(zones)) {
-
-        document.getElementById(id).innerText =
-            new Date().toLocaleTimeString("en-US", {
-                timeZone: zone,
-                hour12: true,
-                hour: "2-digit",
-                minute: "2-digit",
-                second: "2-digit"
-            });
+    <style>
+    @keyframes blink {
+        50% { opacity:0.2; }
     }
-}
+    </style>
 
-updateClock();
-setInterval(updateClock, 1000);
-</script>
-""", height=0)
+    <script>
+    function updateClock() {
+
+        const zones = {
+            usa: "America/Los_Angeles",
+            india: "Asia/Kolkata",
+            uk: "Europe/London"
+        };
+
+        for (const [id, zone] of Object.entries(zones)) {
+
+            const time = new Intl.DateTimeFormat(
+                "en-US",
+                {
+                    timeZone: zone,
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                    hour12: true
+                }
+            ).format(new Date());
+
+            document.getElementById(id).textContent = time;
+        }
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+    </script>
+    """, height=240, scrolling=False)
 st.set_page_config(
     page_title="Zexitas Careers",
     page_icon="💼"
