@@ -87,12 +87,9 @@ with right:
     """, height=240, scrolling=False)
 
 # YOUR CAREERS PAGE
-components.html("""
 <div class="title-container">
-    <div class="animated-title">
-        Welcome to Zexitas Pvt Ltd    </div>
+    <div class="animated-title">  Welcome to Zexitas Pvt Ltd    </div>
 </div>
-
 <style>
 .title-container {
     width: 100%;
@@ -100,7 +97,6 @@ components.html("""
     white-space: nowrap;
     padding: 15px 0;
 }
-
 .animated-title {
     display: inline-block;
     font-size: 30px;
