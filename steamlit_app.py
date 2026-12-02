@@ -12,7 +12,7 @@ uploaded_file = st.file_uploader("Upload Resume *")
 all_fields_filled = bool(
     fname.strip()
     and lname.strip()
-    and phone_no.trip()
+    and phone_no
     and uploaded_file is not None
 )
 
