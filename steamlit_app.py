@@ -1,6 +1,7 @@
 import streamlit as st
 import os
 import re
+from datetime import date
 import streamlit.components.v1 as components
 st.set_page_config(
     page_title="Zexitas pvt ltd",
@@ -224,3 +225,51 @@ if st.button("Submit & Save", disabled=not all_fields_filled):
         f.write(uploaded_file.getbuffer())
         
     st.success(f"Saved **{uploaded_file.name}** for {fname} to `{file_path}`.")
+
+
+# ---------------- FOOTER BAR ----------------
+
+components.html("""
+<div style="
+    width:100%;
+    background:linear-gradient(90deg,#101D35,#164E63);
+    padding:25px 15px;
+    border-radius:10px;
+    text-align:center;
+    font-family:Arial;
+    color:white;
+    box-sizing:border-box;
+">
+    <div style="
+        color:#00FF99;
+        font-size:23px;
+        font-weight:bold;
+        letter-spacing:3px;
+    ">
+        ZEXITAS
+    </div>
+
+    <div style="font-size:13px;margin-top:5px;">
+        PRIVATE LIMITED
+    </div>
+
+    <div style="margin-top:15px;font-size:14px;">
+        Building Careers. Creating Opportunities.
+    </div>
+
+    <div style="
+        margin-top:15px;
+        font-size:13px;
+        color:#D1D5DB;
+    ">
+        HOME &nbsp; | &nbsp; CAREERS &nbsp; | &nbsp;
+        ABOUT US &nbsp; | &nbsp; CONTACT
+    </div>
+
+    <hr style="border:0;border-top:1px solid #64748b;margin:18px 0;">
+
+    <div style="font-size:12px;color:#CBD5E1;">
+        © 2026 Zexitas Pvt Ltd. All Rights Reserved.
+    </div>
+</div>
+""", height=190, scrolling=False)
