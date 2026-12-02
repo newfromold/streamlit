@@ -1,6 +1,10 @@
 import streamlit as st
 import os
 import re
+st.set_page_config(
+    page_title="Zexitas Careers",
+    page_icon="💼"
+)
 st.title("Welcome to zexitas pvt careers on openings")
 #st.header("This is Zexitas pvt ltd and provide services infrastructure on multi cloud enviroment")
 SAVE_DIR = "uploaded_files"
