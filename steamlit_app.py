@@ -20,6 +20,11 @@ all_fields_filled = bool(
     and phone_valid
     and uploaded_file is not None
 )
+if email and not email_valid:
+    st.error("Please enter a valid email address.")
+
+if phone_no and not phone_valid:
+    st.error("Phone number must contain exactly 10 digits.")
 
 if st.button("Submit & Save", disabled=not all_fields_filled):
     file_path = os.path.join(SAVE_DIR, uploaded_file.name)
