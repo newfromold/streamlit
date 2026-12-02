@@ -6,6 +6,49 @@ st.set_page_config(
     page_title="Zexitas Careers",
     layout="wide"
 )
+components.html("""
+<div style="
+    width:100%;
+    background:linear-gradient(90deg,#101D35,#164E63);
+    padding:15px 20px;
+    border-radius:10px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-sizing:border-box;
+    font-family:Arial;
+">
+
+    <div>
+        <div style="
+            color:#00FF99;
+            font-size:26px;
+            font-weight:bold;
+            letter-spacing:2px;
+        ">ZEXITAS</div>
+
+        <div style="
+            color:white;
+            font-size:11px;
+            letter-spacing:2px;
+        ">PRIVATE LIMITED</div>
+    </div>
+
+    <div style="
+        display:flex;
+        gap:22px;
+        color:white;
+        font-size:14px;
+        font-weight:bold;
+    ">
+        <span>HOME</span>
+        <span>CAREERS</span>
+        <span>ABOUT US</span>
+        <span>CONTACT</span>
+    </div>
+
+</div>
+""", height=85)
 
 # GLOBAL LIVE CLOCK - TOP RIGHT
 left, right = st.columns([4, 1])
