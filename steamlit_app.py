@@ -3,7 +3,7 @@ import os
 import re
 import streamlit.components.v1 as components
 st.set_page_config(
-    page_title="Zexitas Careers",
+    page_title="Zexitas pvt ltd",
     layout="wide"
 )
 components.html("""
@@ -134,7 +134,7 @@ with right:
 components.html("""
 <div class="title-container">
     <div class="animated-title">
-        Welcome to Zexitas Pvt Ltd Careers - Job Openings
+        Welcome to Zexitas Pvt Ltd Careers & apply for current Job Openings
     </div>
 </div>
 
