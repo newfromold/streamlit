@@ -2,6 +2,103 @@ import streamlit as st
 import os
 import re
 import streamlit.components.v1 as components
+
+# =================================
+# LIVE GLOBAL CLOCK
+# =================================
+
+components.html("""
+<style>
+.clock-box {
+    position: fixed;
+    top: 10px;
+    right: 15px;
+    background: #111827;
+    border: 2px solid red;
+    border-radius: 10px;
+    padding: 10px;
+    z-index: 999999;
+    font-family: Arial;
+    width: 210px;
+}
+
+.clock-title {
+    color: red;
+    font-weight: bold;
+    text-align: center;
+    animation: blink 1s infinite;
+}
+
+.clock-row {
+    display: flex;
+    justify-content: space-between;
+    color: white;
+    font-size: 12px;
+    padding: 3px;
+}
+
+.clock-time {
+    color: #00ff99;
+    font-weight: bold;
+}
+
+@keyframes blink {
+    50% { opacity: 0.3; }
+}
+</style>
+
+<div class="clock-box">
+    <div class="clock-title">🌍 GLOBAL LIVE CLOCK</div>
+    <div class="clock-row">
+        <span>USA California</span>
+        <span class="clock-time" id="usa"></span>
+    </div>
+    <div class="clock-row">
+        <span>USA New York</span>
+        <span class="clock-time" id="ny"></span>
+    </div>
+    <div class="clock-row">
+        <span>India</span>
+        <span class="clock-time" id="india"></span>
+    </div>
+    <div class="clock-row">
+        <span>UK London</span>
+        <span class="clock-time" id="uk"></span>
+    </div>
+    <div class="clock-row">
+        <span>UAE Dubai</span>
+        <span class="clock-time" id="uae"></span>
+    </div>
+</div>
+
+<script>
+function updateClock() {
+
+    const zones = {
+        usa: "America/Los_Angeles",
+        ny: "America/New_York",
+        india: "Asia/Kolkata",
+        uk: "Europe/London",
+        uae: "Asia/Dubai"
+    };
+
+    for (const [id, zone] of Object.entries(zones)) {
+
+        document.getElementById(id).innerText =
+            new Date().toLocaleTimeString("en-US", {
+                timeZone: zone,
+                hour12: true,
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit"
+            });
+    }
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+""", height=0)
 st.set_page_config(
     page_title="Zexitas Careers",
     page_icon="💼"
