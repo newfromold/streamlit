@@ -253,9 +253,6 @@ components.html("""
         PRIVATE LIMITED
     </div>
 
-    <div style="margin-top:15px;font-size:14px;">
-        Building Careers. Creating Opportunities.
-    </div>
 
     <div style="
         margin-top:15px;
