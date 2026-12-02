@@ -87,9 +87,14 @@ with right:
     """, height=240, scrolling=False)
 
 # YOUR CAREERS PAGE
+
+components.html("""
 <div class="title-container">
-    <div class="animated-title">  Welcome to Zexitas Pvt Ltd    </div>
+    <div class="animated-title">
+        Welcome to Zexitas Pvt Ltd Careers - Job Openings
+    </div>
 </div>
+
 <style>
 .title-container {
     width: 100%;
@@ -97,6 +102,7 @@ with right:
     white-space: nowrap;
     padding: 15px 0;
 }
+
 .animated-title {
     display: inline-block;
     font-size: 30px;
@@ -129,6 +135,7 @@ with right:
     50% { opacity: 0.2; }
 }
 </style>
+""", height=80, scrolling=False)
 
 st.set_page_config(
     page_title="Zexitas Careers",
