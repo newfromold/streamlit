@@ -148,6 +148,12 @@ fname = st.text_input('Enter your first name ')
 lname = st.text_input('Enter your last name ')
 phone_no = st.text_input("Enter your 10-digit phone number",max_chars=10,placeholder="1234567890")
 email = st.text_input("Enter your email address")
+dob = st.date_input(
+    "Select your Date of Birth",
+    min_value=__import__("datetime").date(1950, 1, 1),
+    max_value=__import__("datetime").date.today(),
+    format="DD/MM/YYYY"
+)
 uploaded_file = st.file_uploader("Upload Resume *")
 email_valid = bool(re.fullmatch(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", email.strip()))
 phone_valid = bool(re.fullmatch(r"[0-9]{10}", phone_no))
@@ -157,6 +163,7 @@ all_fields_filled = bool(
     and lname.strip()
     and email_valid
     and phone_valid
+    and dob
     and uploaded_file is not None
 )
 if email and not email_valid:
